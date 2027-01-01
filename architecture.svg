@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 224" width="960" height="224">
+  <title>Aissam Ougunir, mobile, web and data engineering</title>
+  <rect width="960" height="224" rx="18" fill="#161B26"/>
+  <text x="48" y="105" font-family="Georgia, serif" font-size="62" fill="#F8F5F2">Aissam Ougunir</text>
+  <text x="52" y="157" font-family="Arial, sans-serif" font-size="26" fill="#FFA68F">Mobile, web &amp; data engineering</text>
+  <g transform="translate(600 1) scale(.56)" color="#8FAFC8">
+          <defs>
+            <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="currentColor" opacity=".24"/></pattern>
+            <linearGradient id="edge"><stop stop-color="#526884"/><stop offset=".5" stop-color="#8FAFC8"/><stop offset=".501" stop-color="#35435a"/><stop offset="1" stop-color="#596e83"/></linearGradient>
+            <linearGradient id="plane" x2="1" y2="1"><stop stop-color="#404e63"/><stop offset="1" stop-color="#161B26"/></linearGradient>
+            <g id="plate" stroke="#8FAFC8" stroke-linejoin="round">
+              <path fill="url(#edge)" d="M-166 0v13L0 96l166-83V0Z"/>
+              <path fill="url(#plane)" d="M-166 0 0-83 166 0 0 83Z"/>
+              <path d="M-151 0 0-75 151 0 0 75Z" fill="none" opacity=".35"/>
+              <path d="M-139 20l22 11m4 2 6 3" stroke="#FFA68F" stroke-width="3"/>
+            </g>
+            <g id="row" fill="currentColor"><rect x="0" width="16" height="16" rx="3"/><rect x="21" width="16" height="16" rx="3"/><rect x="42" width="16" height="16" rx="3"/><rect x="63" width="16" height="16" rx="3"/><rect x="84" width="16" height="16" rx="3"/><rect x="105" width="16" height="16" rx="3"/></g>
+          </defs>
+          <rect width="520" height="398" fill="url(#dots)"/>
+          <g stroke="currentColor" fill="none" opacity=".6">
+            <path d="M8 88 125 146V264l-84 42M491 80l-97 49v125l106 53M21 197l64-32m417 38-62-31-45 23"/>
+            <circle cx="41" cy="306" r="5"/><circle cx="491" cy="80" r="5"/><circle cx="21" cy="197" r="5"/>
+          </g>
+          <g transform="translate(260 278)" class="report">
+            <use href="#plate"/>
+            <g transform="matrix(1 .5 -1 .5 0 -58)" fill="currentColor">
+              <path d="M0 0h110v6H0Zm0 20h64v12H0Zm0 22h95v12H0Zm0 22h48v12H0Zm0 22h80v12H0Z"/>
+            </g>
+          </g>
+          <g transform="translate(260 190)" class="request">
+            <use href="#plate"/>
+            <g stroke="currentColor" stroke-width="4" fill="none">
+              <path d="M-110 0h45l40 20h50L65 0h45M-65 0l40-20h50L65 0M0-20V20"/>
+              <circle cx="-110" r="7"/><circle cx="110" r="7"/>
+            </g>
+          </g>
+          <g transform="translate(260 102)" color="#FFA68F">
+            <use href="#plate"/>
+            <g transform="matrix(1 .5 -1 .5 0 -60)">
+              <use href="#row"/><use href="#row" y="21" opacity=".82"/><use href="#row" y="42"/>
+              <use href="#row" y="63" opacity=".65"/><use href="#row" y="84"/><use href="#row" y="105" opacity=".8"/>
+            </g>
+          </g>
+        </g>
+</svg>
