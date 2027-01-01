@@ -1,34 +1,28 @@
-# ![Aissam Ougunir, mobile, web and data engineering](./architecture.svg)
+# ![Aissam Ougunir • Mobile, web and data engineering](./architecture.svg)
 
-I build mobile apps with Flutter and Dart, web interfaces with React and tools for exploring data with Python and SQL. I’m especially interested in how people interact with data pipelines and AI results.
+One of my early projects was a shopping interface in Flutter. Working on a storefront for sentiment analysis got me interested in what happens after someone clicks **Analyze**. How do you move the reviews, process them and show a result people can trust?
 
-[Portfolio and interface previews](https://github.com/AissamOu20/main) | [Email me](mailto:aissamougunir2@gmail.com)
+That question keeps me moving between mobile development, distributed systems and AI. I like testing a product idea with a small working version, finding the awkward parts and automating the steps I keep repeating.
+
+[Explore my portfolio](https://aissamou20.github.io/main/) · [Email me](mailto:aissamougunir2@gmail.com)
 
 ## Selected projects
 
-### Mobile shopping and travel interfaces
+- **[SentimentCommerce](https://github.com/AissamOu20/projet-ecommerce-bigdata)**. I built the React storefront and API request flow for a team sentiment analysis project. The report uses sample data.
+- **[Couchbase dashboard](https://github.com/AissamOu20/couchbase-dashboard)**. I co-developed a Streamlit interface for exploring four N1QL queries with Pandas.
+- **[SQL window functions](https://github.com/AissamOu20/bi_pr)**. I explain ranking and moving averages with annotated queries and order-level results.
+- **[Mobile and web interfaces](https://aissamou20.github.io/main/#projects)**. My earlier work includes a Flutter shopping interface and a responsive travel guide.
 
-I worked on a Flutter shopping interface and a responsive travel guide built with HTML, CSS and Bootstrap.
+## Tools I use
 
-### [SentimentCommerce](https://github.com/AissamOu20/projet-ecommerce-bigdata)
+![Flutter, Dart, React, Python, SQL and Docker](./technologies.svg)
 
-I built the React storefront and review interface for this collaborative Big Data project. The client loads and filters products and sends analysis requests with Fetch. Other contributors handled the backend and NLP pipeline. The sentiment report uses sample data.
+I use Flutter and Dart for mobile interfaces, React and JavaScript for the web, and Python and SQL for data analysis. My Big Data work includes Kafka, Spark, MinIO and Docker.
 
-### [Couchbase query dashboard](https://github.com/AissamOu20/couchbase-dashboard)
+[Provider state management](https://github.com/AissamOu20/coffe_shop/blob/master/lib/screens/home.dart) · [Character movement in Flame](https://github.com/AissamOu20/pix_game/blob/main/lib/actor/player.dart)
 
-I co-developed a Streamlit dashboard that runs four predefined N1QL queries. Users can inspect documents, join records, compare statistics and explore string transformations in interactive tables.
+## Public commit activity
 
-### [SQL window functions](https://github.com/AissamOu20/bi_pr)
+![Public commit statistics and daily activity over 52 weeks. The snake follows active days in order.](./activity.svg)
 
-I use order data to explain ranking, running totals and moving averages in an 18-slide interactive guide with an annotated query and a results dashboard.
-
-## Technical skills
-
-| Area | Tools and techniques |
-| --- | --- |
-| Mobile | Flutter, Dart, Provider, Flame |
-| Web | React, JavaScript, HTML, CSS, Bootstrap, Tailwind CSS, REST APIs |
-| Data engineering | Python, Apache Kafka, Apache Spark, MinIO, Docker |
-| Analytics and AI interfaces | SQL, Couchbase N1QL, Pandas, Streamlit, sentiment reporting |
-
-Examples of my Flutter code include [state management with Provider](https://github.com/AissamOu20/coffe_shop/blob/master/lib/screens/home.dart) and [character movement in Flame](https://github.com/AissamOu20/pix_game/blob/main/lib/actor/player.dart).
+Each square represents a UTC day. Color shows 1, 2–4 or 5+ commits. This counts my commits on the default branches of my public, non-fork repositories. [How the weekly update works](./scripts/activity.py)
