@@ -5,23 +5,49 @@ svg{--empty:#e6e7e1;--low:#96a478;--medium:#9a6d2d;--ink:#20241f;--gold:#745829;
  svg{--empty:#30362f;--low:#828d62;--medium:#c2a878;--ink:#f6f3e9;--gold:#c2a878;--line:#464c41;--peak:#fff0c8;--mid:#c4c7af}
 }
 text{font-family:system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
-.mono{font-family:Consolas,monospace;fill:var(--gold)}
+.mono{font-family:Consolas,"Liberation Mono",monospace;fill:var(--gold)}
 .mid{fill:var(--mid)}
 .kafka path{fill:#231f20}
 @media(prefers-color-scheme:dark){
  .kafka path{fill:#fff}
  .pandas path[fill="#130754"]{fill:#fff}
 }
+.pieces,.flash{display:none}
+.cell{fill:var(--gold)}
 svg:target *{animation:none!important}
+svg:target .pieces,svg:target .flash{display:none}
+@keyframes settle{
+ 0%{opacity:.34;transform:translate(var(--x),var(--y)) scale(.75)}
+ 64%{opacity:1}
+ 100%{opacity:1;transform:translate(0,0)}
+}
+@keyframes assemble{
+ 0%{opacity:0;transform:translate(-12px,16px);fill:#c2a878}
+ 50%{opacity:1;fill:var(--peak)}
+ 100%{opacity:1;transform:translate(0,0);fill:var(--gold)}
+}
+@keyframes finish{from{opacity:0}to{opacity:1}}
+@keyframes land{
+ 0%{opacity:0;transform:translateY(14px) scale(.45)}
+ 70%{opacity:1;transform:translateY(-2px) scale(1.04)}
+ 100%{opacity:1;transform:none}
+}
 @keyframes arrive{from{opacity:0;transform:translate(-10px,5px)}}
 @keyframes pulse{0%,100%{opacity:0}40%,60%{opacity:1}}
 @keyframes grow{from{transform:scaleX(0)}}
-.flash{opacity:0}
+
 @media(prefers-reduced-motion:no-preference){
- .in,.bar,.flash{transform-box:fill-box;transform-origin:center;animation:arrive .52s ease-out var(--t) both}
+ .pieces,.flash{display:inline}
+ .pieces{animation:finish .2s 2.04s reverse forwards}
+ .resolved{animation:finish .2s 2s both}
+ .tile{animation:settle .9s cubic-bezier(.33,0,.14,1) var(--t) both}
+ .cell{animation:assemble .5s ease-out var(--t) both}
+ .in,.bar,.flash,.logo,.light{transform-box:fill-box;transform-origin:center;animation:arrive .52s ease-out var(--t) both}
  .bar{transform-origin:left center;animation-name:grow}
  .flash{animation-name:pulse}
+ .logo{animation-name:land;animation-duration:.68s}
+ .light{animation-name:finish;animation-duration:.34s}
 }
 </style>
-<g transform="translate(23 38)"><path d="M0 6h54v39H0zM0 16h54M10 34l10-8 10 6 13-10" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linejoin="round"/></g><text x="100" y="39" class="" text-anchor="start" font-size="25" font-weight="650">SentimentCommerce</text><text x="100" y="74" class="mid" text-anchor="start" font-size="21" font-weight="450">I built the React storefront and API request</text><text x="100" y="102" class="mid" text-anchor="start" font-size="21" font-weight="450">flow for our team’s demo. It uses sample data.</text><path d="M586 43l20-20m-19 0h19v19" stroke="var(--gold)" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<g class="logo" style="--t:240ms"><g transform="translate(23 38)"><path d="M0 6h54v39H0zM0 16h54M10 34l10-8 10 6 13-10" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linejoin="round"/></g></g><g class="in" style="--t:480ms"><text x="100" y="39" class="" text-anchor="start" font-size="25" font-weight="650">SentimentCommerce</text></g><g class="in" style="--t:720ms"><text x="100" y="74" class="mid" text-anchor="start" font-size="21" font-weight="450">I built the React storefront and API request</text></g><g class="in" style="--t:880ms"><text x="100" y="102" class="mid" text-anchor="start" font-size="21" font-weight="450">flow for our team’s demo. It uses sample data.</text></g><g class="in" style="--t:1120ms"><path d="M586 43l20-20m-19 0h19v19" stroke="var(--gold)" stroke-width="2.5" fill="none" stroke-linejoin="round"/></g>
 </svg>

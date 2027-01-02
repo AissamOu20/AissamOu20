@@ -56,37 +56,50 @@ def render(history, languages, end):
         longest = max(run, longest)
     stats = [(sum(counts), "Commits"), (sum(n > 0 for n in counts), "Active days"),
              (longest, "Best streak (days)"), (len(history), "Repos")]
-    body = label(30, 38, f"{start:%d %b %Y} – {end:%d %b %Y} UTC", 20, "mono")
-    for i, ((value, name), x) in enumerate(zip(stats, [78, 221, 403, 563])):
-        body += cue(.2*i, label(x, 91, value, 37, "", "middle", 650))
-        body += label(x, 121, name, 19, "mid", "middle")
+    body = label(22, 30, f"{start:%d %b %Y} – {end:%d %b %Y} UTC", 21, "mono")
+    # All four bars use a common linear scale. Keep values visible at zero.
+    scale = 300 / max(1, *(n for n, _ in stats))
+    for i, (value, name) in enumerate(stats):
+        y, t = 79 + 37*i, .16 + .24*i
+        body += label(22, y, name, 22)
+        bar = f'<rect x="228" y="{y-13}" width="{value*scale:.2f}" height="12" fill="var(--gold)"/>'
+        body += cue(t, bar, 'bar') + cue(t+.44, label(615, y, value, 24, 'mono', 'end', 650))
 
-    # Group the seven squares in each column by intensity.
+    # Fill a neutral lattice first. Only real active days illuminate.
     colors = ["var(--empty)", "var(--low)", "var(--medium)", "var(--peak)"]
-    for week in range(52):
-        cells = [""] * 4
-        for day in range(7):
-            n = counts[7*week + day]
-            level = (n > 0) + (n >= 2) + (n >= 5)
-            cells[level] += f"M{35+11*week} {150+12*day}h9v10h-9z"
-        column = "".join(f'<path d="{d}" fill="{c}"/>' for d,c in zip(cells,colors) if d)
-        body += cue(.6+week*.035, column)
-    body += label(34, 269, "Commits per day", 19, "mid")
+    lattice, active = [], []
+    for i,n in enumerate(counts):
+        x, y = 10 + 12*(i//7), 225 + 13*(i%7)
+        d = f"M{x} {y}h10v11h-10z"
+        lattice.append(d)
+        if n:
+            level = 1 + (n >= 2) + (n >= 5)
+            active.append(f'<path d="{d}" fill="{colors[level]}"/>')
+    body += f'<path d="{"".join(lattice)}" fill="var(--empty)"/>'
+    for i,cell in enumerate(active):
+        body += cue(1.28 + i*1.56/max(1,len(active)-1), cell, 'light')
+    body += label(20, 354, "Commits per day", 21, "mid")
     for i, name in enumerate(["0", "1", "2–4", "5+"]):
-        x = 310 + i*78
-        body += f'<rect x="{x}" y="255" width="14" height="14" fill="{colors[i]}"/>'
-        body += label(x+21, 269, name, 18)
+        x = 292 + i*85
+        body += f'<rect x="{x}" y="339" width="16" height="16" fill="{colors[i]}"/>'
+        body += label(x+24, 354, name, 20)
 
-    body += label(32, 323, "Repositories by primary language", 23, "", "start", 600)
+    body += label(20, 411, "Repositories by primary language", 24, "", "start", 600)
     ranked = sorted(languages.items(), key=lambda pair: (-pair[1], pair[0]))
+    step = min(33, 300/ranked[0][1])
+    index = 0
     for i, (name, count) in enumerate(ranked):
-        y = 363 + i*33
-        body += label(33, y, name, 20)
-        width = round(322 * count / ranked[0][1], 1)
-        bar = f'<rect x="236" y="{y-12}" width="{width}" height="10" fill="var(--gold)"/>'
-        body += cue(2.4+i/len(ranked), bar, "bar") + label(605, y, count, 20, "mono", "end")
+        y = 457 + i*36
+        body += label(22, y, name, 22)
+        for j in range(count):
+            t = 2.72 + 1.48*index/sum(languages.values())
+            cell = (f'<rect x="{242+j*step:.2f}" y="{y-17}" width="{step*.78:.2f}" '
+                    'height="18" fill="var(--gold)"/>')
+            body += cue(t, cell, 'logo')
+            index += 1
+        body += cue(t+.12, label(614, y, count, 22, "mono", "end"))
     title = ", ".join(f"{n} {name}" for n,name in stats)
-    return svg(title, 365 + 33*len(ranked), body)
+    return svg(title, 450 + 36*len(ranked), body)
 
 
 if __name__ == "__main__":

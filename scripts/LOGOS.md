@@ -1,6 +1,6 @@
 # Technology artwork
 
-These marks identify their respective tools. SQL uses a custom database symbol. The Flame image viewport shows the icon portion of the project logo. The generator embeds all assets locally.
+These marks identify their respective tools. SQL is represented by SQLite, one of the engines in the SQL examples. The Flame image viewport shows the icon portion of the project logo. The generator embeds all assets locally.
 
 - [Flutter](https://github.com/pheralb/svgl/blob/HEAD/static/library/flutter.svg)
 - [Dart](https://github.com/devicons/devicon/blob/HEAD/icons/dart/dart-original.svg)
@@ -13,6 +13,11 @@ These marks identify their respective tools. SQL uses a custom database symbol. 
 - [Spark](https://github.com/devicons/devicon/blob/HEAD/icons/apachespark/apachespark-original.svg)
 - [MinIO](https://github.com/loganmarchione/homelab-svg-assets/blob/HEAD/assets/minio.svg)
 - [Docker](https://github.com/pheralb/svgl/blob/HEAD/static/library/docker.svg)
+- [Hadoop](https://github.com/devicons/devicon/blob/HEAD/icons/hadoop/hadoop-original.svg)
+- [TensorFlow](https://github.com/devicons/devicon/blob/HEAD/icons/tensorflow/tensorflow-original.svg)
+- [PostgreSQL](https://github.com/devicons/devicon/blob/HEAD/icons/postgresql/postgresql-original.svg)
+- [Git](https://github.com/devicons/devicon/blob/HEAD/icons/git/git-original.svg)
+- [SQL · SQLite](https://github.com/devicons/devicon/blob/HEAD/icons/sqlite/sqlite-original.svg)
 
 ## MIT licenses
 
