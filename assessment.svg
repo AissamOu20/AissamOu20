@@ -1,8 +1,8 @@
-<svg id="still" xmlns="http://www.w3.org/2000/svg" width="960" height="192" viewBox="0 0 640 128" role="img">
-<title>SQL window functions — I used order data to explain rankings and moving averages with annotated queries.</title><style>
-svg{--empty:#e6e7e1;--low:#96a478;--medium:#9a6d2d;--ink:#20241f;--gold:#745829;--line:#b3b29f;--peak:#55391a;--mid:#505641}
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="620" height="68" viewBox="0 0 620 68" role="img">
+<title>AutoEva · Private · Prototype</title><style>
+svg{--ink:#20241f;--gold:#745829;--line:#b3b29f;--peak:#55391a;--mid:#505641}
 @media(prefers-color-scheme:dark){
- svg{--empty:#30362f;--low:#828d62;--medium:#c2a878;--ink:#f6f3e9;--gold:#c2a878;--line:#464c41;--peak:#fff0c8;--mid:#c4c7af}
+ svg{--ink:#f6f3e9;--gold:#c2a878;--line:#464c41;--peak:#fff0c8;--mid:#c4c7af}
 }
 text{font-family:system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
 .mono{font-family:Consolas,"Liberation Mono",monospace;fill:var(--gold)}
@@ -49,5 +49,5 @@ svg:target .pieces,svg:target .flash{display:none}
  .light{animation-name:finish;animation-duration:.34s}
 }
 </style>
-<g class="logo" style="--t:1840ms"><g transform="translate(23 38)"><path d="M0 4h52v44H0zM0 18h52M0 33h52M17 4v44M34 4v44" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linejoin="round"/></g></g><g class="in" style="--t:2080ms"><text x="100" y="39" class="" text-anchor="start" font-size="25" font-weight="650">SQL window functions</text></g><g class="in" style="--t:2320ms"><text x="100" y="74" class="mid" text-anchor="start" font-size="21" font-weight="450">I used order data to explain rankings and</text></g><g class="in" style="--t:2480ms"><text x="100" y="102" class="mid" text-anchor="start" font-size="21" font-weight="450">moving averages with annotated queries.</text></g><g class="in" style="--t:2720ms"><path d="M586 43l20-20m-19 0h19v19" stroke="var(--gold)" stroke-width="2.5" fill="none" stroke-linejoin="round"/></g>
+<g class="logo" style="--t:2400ms"><path d="M1 9h8v8H1z" fill="#c2a878"/></g><g class="in" style="--t:2520ms"><text x="18" y="20" class="" text-anchor="start" font-size="18" font-weight="650">AutoEva</text></g><g class="in" style="--t:2640ms"><text x="615" y="19" class="mono" text-anchor="end" font-size="14" font-weight="450">Private · Prototype</text></g><g class="in" style="--t:2760ms"><text x="18" y="42" class="mid" text-anchor="start" font-size="16" font-weight="450">Create quizzes, score answers and compare results across groups.</text></g><g class="in" style="--t:3040ms"><text x="18" y="62" class="mono" text-anchor="start" font-size="14" font-weight="450">JavaScript · Firebase</text></g>
 </svg>

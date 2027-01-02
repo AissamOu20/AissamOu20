@@ -1,8 +1,8 @@
-<svg id="still" xmlns="http://www.w3.org/2000/svg" width="960" height="102" viewBox="0 0 640 68" role="img">
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="370" height="32" viewBox="0 0 370 32" role="img">
 <title>End of session</title><style>
-svg{--empty:#e6e7e1;--low:#96a478;--medium:#9a6d2d;--ink:#20241f;--gold:#745829;--line:#b3b29f;--peak:#55391a;--mid:#505641}
+svg{--ink:#20241f;--gold:#745829;--line:#b3b29f;--peak:#55391a;--mid:#505641}
 @media(prefers-color-scheme:dark){
- svg{--empty:#30362f;--low:#828d62;--medium:#c2a878;--ink:#f6f3e9;--gold:#c2a878;--line:#464c41;--peak:#fff0c8;--mid:#c4c7af}
+ svg{--ink:#f6f3e9;--gold:#c2a878;--line:#464c41;--peak:#fff0c8;--mid:#c4c7af}
 }
 text{font-family:system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
 .mono{font-family:Consolas,"Liberation Mono",monospace;fill:var(--gold)}
@@ -49,5 +49,5 @@ svg:target .pieces,svg:target .flash{display:none}
  .light{animation-name:finish;animation-duration:.34s}
 }
 </style>
-<g class="in" style="--t:160ms"><text x="26" y="44" class="mono" text-anchor="start" font-size="24" font-weight="450">~ $</text></g><g class="light" style="--t:800ms"><text x="96" y="44" class="mono" text-anchor="start" font-size="24" font-weight="450">e</text></g><g class="light" style="--t:1000ms"><text x="111" y="44" class="mono" text-anchor="start" font-size="24" font-weight="450">x</text></g><g class="light" style="--t:1200ms"><text x="126" y="44" class="mono" text-anchor="start" font-size="24" font-weight="450">i</text></g><g class="light" style="--t:1400ms"><text x="141" y="44" class="mono" text-anchor="start" font-size="24" font-weight="450">t</text></g><g class="flash" style="--t:1600ms"><rect x="161" y="24" width="12" height="23" fill="var(--gold)"/></g><g class="flash" style="--t:2160ms"><rect x="161" y="24" width="12" height="23" fill="var(--gold)"/></g><g class="flash" style="--t:2720ms"><rect x="161" y="24" width="12" height="23" fill="var(--gold)"/></g><g class="in" style="--t:3120ms"><text x="610" y="44" class="mono" text-anchor="end" font-size="22" font-weight="450">Session closed</text></g>
+<g class="in" style="--t:160ms"><text x="2" y="23" class="mono" text-anchor="start" font-size="16" font-weight="450">~ $</text></g><g class="light" style="--t:640ms"><text x="45" y="23" class="mono" text-anchor="start" font-size="16" font-weight="450">e</text></g><g class="light" style="--t:800ms"><text x="55" y="23" class="mono" text-anchor="start" font-size="16" font-weight="450">x</text></g><g class="light" style="--t:960ms"><text x="65" y="23" class="mono" text-anchor="start" font-size="16" font-weight="450">i</text></g><g class="light" style="--t:1120ms"><text x="75" y="23" class="mono" text-anchor="start" font-size="16" font-weight="450">t</text></g><g class="flash" style="--t:1240ms"><rect x="90" y="10" width="8" height="15" fill="var(--gold)"/></g><g class="flash" style="--t:1720ms"><rect x="90" y="10" width="8" height="15" fill="var(--gold)"/></g><g class="flash" style="--t:2200ms"><rect x="90" y="10" width="8" height="15" fill="var(--gold)"/></g><g class="in" style="--t:2720ms"><text x="125" y="23" class="mid" text-anchor="start" font-size="15" font-weight="450">Session closed</text></g>
 </svg>

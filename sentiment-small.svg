@@ -1,8 +1,8 @@
-<svg id="still" xmlns="http://www.w3.org/2000/svg" width="960" height="315" viewBox="0 0 360 118" role="img">
-<title>SentimentCommerce — I built the React storefront and API request flow for our team’s demo. It uses sample data.</title><style>
-svg{--empty:#e6e7e1;--low:#96a478;--medium:#9a6d2d;--ink:#20241f;--gold:#745829;--line:#b3b29f;--peak:#55391a;--mid:#505641}
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="344" height="110" viewBox="0 0 344 110" role="img">
+<title>SentimentCommerce · Public ↗ · Team demo</title><style>
+svg{--ink:#20241f;--gold:#745829;--line:#b3b29f;--peak:#55391a;--mid:#505641}
 @media(prefers-color-scheme:dark){
- svg{--empty:#30362f;--low:#828d62;--medium:#c2a878;--ink:#f6f3e9;--gold:#c2a878;--line:#464c41;--peak:#fff0c8;--mid:#c4c7af}
+ svg{--ink:#f6f3e9;--gold:#c2a878;--line:#464c41;--peak:#fff0c8;--mid:#c4c7af}
 }
 text{font-family:system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
 .mono{font-family:Consolas,"Liberation Mono",monospace;fill:var(--gold)}
@@ -49,5 +49,5 @@ svg:target .pieces,svg:target .flash{display:none}
  .light{animation-name:finish;animation-duration:.34s}
 }
 </style>
-<g class="in" style="--t:240ms"><text x="4" y="26" class="" text-anchor="start" font-size="22" font-weight="650">SentimentCommerce</text></g><g class="in" style="--t:400ms"><path d="M330 26l16-16m-15 0h15v15" stroke="var(--gold)" stroke-width="2" fill="none" stroke-linejoin="round"/></g><g class="in" style="--t:560ms"><text x="4" y="56" class="mid" text-anchor="start" font-size="18" font-weight="450">I built the React storefront and</text></g><g class="in" style="--t:720ms"><text x="4" y="81" class="mid" text-anchor="start" font-size="18" font-weight="450">API request flow for our team’s</text></g><g class="in" style="--t:880ms"><text x="4" y="106" class="mid" text-anchor="start" font-size="18" font-weight="450">demo. It uses sample data.</text></g>
+<g class="logo" style="--t:1840ms"><path d="M1 9h8v8H1z" fill="#c2a878"/></g><g class="in" style="--t:1960ms"><text x="18" y="20" class="" text-anchor="start" font-size="18" font-weight="650">SentimentCommerce</text></g><g class="in" style="--t:2080ms"><text x="18" y="41" class="mono" text-anchor="start" font-size="14" font-weight="450">Public ↗ · Team demo</text></g><g class="in" style="--t:2200ms"><text x="18" y="64" class="mid" text-anchor="start" font-size="16" font-weight="450">I built the storefront and API request</text></g><g class="in" style="--t:2320ms"><text x="18" y="84" class="mid" text-anchor="start" font-size="16" font-weight="450">flow. The report uses sample data.</text></g><g class="in" style="--t:2480ms"><text x="18" y="104" class="mono" text-anchor="start" font-size="14" font-weight="450">React · JavaScript · REST</text></g>
 </svg>

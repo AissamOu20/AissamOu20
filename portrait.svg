@@ -1,8 +1,8 @@
-<svg id="still" xmlns="http://www.w3.org/2000/svg" width="960" height="306" viewBox="0 0 640 204" role="img">
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="640" height="204" viewBox="0 0 640 204" role="img">
 <title>AissamOu20 · Aissam Ougunir</title><style>
-svg{--empty:#e6e7e1;--low:#96a478;--medium:#9a6d2d;--ink:#20241f;--gold:#745829;--line:#b3b29f;--peak:#55391a;--mid:#505641}
+svg{--ink:#20241f;--gold:#745829;--line:#b3b29f;--peak:#55391a;--mid:#505641}
 @media(prefers-color-scheme:dark){
- svg{--empty:#30362f;--low:#828d62;--medium:#c2a878;--ink:#f6f3e9;--gold:#c2a878;--line:#464c41;--peak:#fff0c8;--mid:#c4c7af}
+ svg{--ink:#f6f3e9;--gold:#c2a878;--line:#464c41;--peak:#fff0c8;--mid:#c4c7af}
 }
 text{font-family:system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
 .mono{font-family:Consolas,"Liberation Mono",monospace;fill:var(--gold)}

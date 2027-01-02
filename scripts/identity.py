@@ -1,6 +1,4 @@
-"""Set DISPLAY_NAME and run python scripts/art.py. The account queried by
-the activity workflow and the repository links are deliberately independent.
-"""
+"""Set DISPLAY_NAME and run python scripts/art.py from the repository root."""
 from pathlib import Path
 import random
 import re

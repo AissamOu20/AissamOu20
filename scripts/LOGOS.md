@@ -1,10 +1,9 @@
 # Technology artwork
 
-These marks identify their respective tools. SQL is represented by SQLite, one of the engines in the SQL examples. The Flame image viewport shows the icon portion of the project logo. The generator embeds all assets locally.
+These marks identify their respective tools. The generator embeds all assets locally.
 
 - [Flutter](https://github.com/pheralb/svgl/blob/HEAD/static/library/flutter.svg)
 - [Dart](https://github.com/devicons/devicon/blob/HEAD/icons/dart/dart-original.svg)
-- [Flame](https://github.com/flame-engine/flame/blob/main/doc/_sphinx/images/logo_flame.png)
 - [React](https://github.com/devicons/devicon/blob/HEAD/icons/react/react-original.svg)
 - [JavaScript](https://github.com/devicons/devicon/blob/HEAD/icons/javascript/javascript-original.svg)
 - [Python](https://github.com/devicons/devicon/blob/HEAD/icons/python/python-original.svg)
@@ -17,7 +16,7 @@ These marks identify their respective tools. SQL is represented by SQLite, one o
 - [TensorFlow](https://github.com/devicons/devicon/blob/HEAD/icons/tensorflow/tensorflow-original.svg)
 - [PostgreSQL](https://github.com/devicons/devicon/blob/HEAD/icons/postgresql/postgresql-original.svg)
 - [Git](https://github.com/devicons/devicon/blob/HEAD/icons/git/git-original.svg)
-- [SQL · SQLite](https://github.com/devicons/devicon/blob/HEAD/icons/sqlite/sqlite-original.svg)
+- [Firebase](https://github.com/devicons/devicon/blob/HEAD/icons/firebase/firebase-original.svg)
 
 ## MIT licenses
 
@@ -67,31 +66,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-### flame-engine/flame
-
-MIT License
-
-Copyright (c) 2021 Blue Fire
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
 
 ### pheralb/svgl
 
