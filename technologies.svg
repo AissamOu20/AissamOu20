@@ -1,10 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 106" width="960" height="106">
-<title>Flutter, Dart, React, Python, SQL and Docker</title>
-<style>text{fill:#393c2d;font:600 19px system-ui,sans-serif;text-anchor:middle}g{color:#795c2c}@media(prefers-color-scheme:dark){text{fill:#f7f4e9}g{color:#c2a878}}</style>
-<g transform="translate(80 36)"><path fill="currentColor" d="M-24 1 1-24h16L-16 9Zm11 12L2-2h16L3 13l11 11H-2Z"/><text y="57">Flutter</text></g>
-<g transform="translate(240 36)"><path fill="currentColor" d="M-23-12-10-24 9-20 23-6V20H-3L-19 5Z"/><path stroke="#f6efdd" fill="none" d="M-23-12-7-13 23 17M-7-13-5 18" stroke-width="2"/><text y="57">Dart</text></g>
-<g transform="translate(400 36)"><g stroke="currentColor" stroke-width="2.5" fill="none"><ellipse rx="27" ry="10"/><ellipse rx="27" ry="10" transform="rotate(60)"/><ellipse rx="27" ry="10" transform="rotate(-60)"/></g><circle r="4" fill="currentColor"/><text y="57">React</text></g>
-<g transform="translate(560 36)"><path id="py" fill="currentColor" d="M-1-24Q-13-24-13-17v6H0v3h-18q-7 0-7 10t7 10h3V8q0-9 9-9h10q8 0 8-8v-8q0-7-13-7"/><use href="#py" transform="rotate(180)" opacity=".75"/><g fill="#f7f4ea"><circle cx="-7" cy="-18" r="2"/><circle cx="7" cy="18" r="2"/></g><text y="57">Python</text></g>
-<g transform="translate(720 36)"><g stroke="currentColor" stroke-width="3" fill="none"><ellipse rx="19" ry="7" cy="-16"/><path d="M-19-16v32a19 7 0 0 0 38 0v-32M-19 0a19 7 0 0 0 38 0"/></g><text y="57">SQL</text></g>
-<g transform="translate(880 36)"><path fill="currentColor" d="M-26 2H9q6 0 9-4l-1-8q6 1 7 7l6-1q-1 6-9 7Q15 21-6 21-24 21-26 2M-23 0v-7h7v7Zm9 0v-7h7v7Zm9 0v-7h7v7Zm9 0v-7h7v7Zm-18-9v-7h7v7Zm9 0v-7h7v7Zm0-9v-7h7v7Z"/><text y="57">Docker</text></g>
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="960" height="312" viewBox="0 0 640 208" role="img">
+<title>Mobile, web, analysis and pipeline tools</title><style>
+svg{--paper:#f6f3e9;--ink:#20241f;--gold:#745829;--line:#cdcbbb;--peak:#55391a;--mid:#505641}
+@media(prefers-color-scheme:dark){
+ svg{--paper:#20241f;--ink:#f6f3e9;--gold:#c2a878;--line:#41483a;--peak:#fff0c8;--mid:#c4c7af}
+}
+text{font-family:system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+.mono{font-family:Consolas,monospace;fill:var(--gold)}
+.mid{fill:var(--mid)}
+svg:target *{animation:none!important}
+@keyframes arrive{from{opacity:0;transform:translate(-10px,5px)}}
+@keyframes pulse{0%,100%{opacity:0}40%,60%{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}}
+.flash{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .in,.bar,.flash{transform-box:fill-box;transform-origin:center;animation:arrive .52s ease-out var(--t) both}
+ .bar{transform-origin:left center;animation-name:grow}
+ .flash{animation-name:pulse}
+}
+</style>
+<rect width="640" height="208" rx="12" fill="var(--paper)"/>
+<text x="53" y="36" class="mono" text-anchor="start" font-size="21" font-weight="450">Mobile</text><g class="in" style="--t:350ms"><text x="190" y="36" class="" text-anchor="start" font-size="22" font-weight="450">Flutter · Dart · Flame</text></g><g class="in" style="--t:0ms"><path fill="var(--gold)" d="M24 21h13v13H24z"/></g><path d="M30 39v25" stroke="var(--line)" stroke-width="2" fill="none" stroke-linejoin="round"/><text x="53" y="85" class="mono" text-anchor="start" font-size="21" font-weight="450">Web</text><g class="in" style="--t:900ms"><text x="190" y="85" class="" text-anchor="start" font-size="22" font-weight="450">React · JavaScript</text></g><g class="in" style="--t:550ms"><path fill="var(--gold)" d="M24 70h13v13H24z"/></g><path d="M30 88v25" stroke="var(--line)" stroke-width="2" fill="none" stroke-linejoin="round"/><text x="53" y="134" class="mono" text-anchor="start" font-size="21" font-weight="450">Analysis</text><g class="in" style="--t:1450ms"><text x="190" y="134" class="" text-anchor="start" font-size="22" font-weight="450">Python · SQL · Pandas</text></g><g class="in" style="--t:1100ms"><path fill="var(--gold)" d="M24 119h13v13H24z"/></g><path d="M30 137v25" stroke="var(--line)" stroke-width="2" fill="none" stroke-linejoin="round"/><text x="53" y="183" class="mono" text-anchor="start" font-size="21" font-weight="450">Pipelines</text><g class="in" style="--t:2000ms"><text x="190" y="183" class="" text-anchor="start" font-size="22" font-weight="450">Kafka · Spark · MinIO · Docker</text></g><g class="in" style="--t:1650ms"><path fill="var(--gold)" d="M24 168h13v13H24z"/></g>
 </svg>
