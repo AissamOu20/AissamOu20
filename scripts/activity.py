@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 from urllib.request import Request, urlopen
-from xml.etree import ElementTree
+from art import cue, label, svg
 
 USER = "AissamOu20"
 
@@ -30,66 +30,65 @@ def pages(endpoint):
 
 def collect():
     history = []
+    languages = Counter()
     for repo in pages(f"users/{USER}/repos?type=owner"):
         if repo["private"] or repo["fork"] or repo["owner"]["login"] != USER:
             continue
         if not repo["size"]:
             continue
+        languages[repo["language"] or "Unclassified"] += 1
         commits = pages(f"repos/{USER}/{repo['name']}/commits?author={USER}")
         history.append([c["commit"]["author"]["date"] for c in commits
                         if (c["author"] or {}).get("login") == USER])
     if not any(history):
         raise ValueError("No public history returned")
-    return history
+    return history, languages
 
 
-def render(history, end):
+def render(history, languages, end):
     start = end - timedelta(days=363)
     days = Counter(datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(
         timezone.utc).date() for repo in history for stamp in repo)
     counts = [days[start + timedelta(days=i)] for i in range(364)]
-    summary = f"{sum(counts)} commits across {sum(n > 0 for n in counts)} active days"
-    label = f"{start:%d %b %Y} – {end:%d %b %Y} UTC"
-    svg = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260">
-<title>{summary}. {label}</title>
-<style>
-text{{font-family:system-ui,sans-serif;fill:#36392c}}.bg{{fill:#f7f4ea}}
-.empty{{fill:#dfdfd1}}.segment{{opacity:0;fill:#51452b}}
-@media(prefers-color-scheme:dark){{text{{fill:#f7f4ea}}.bg{{fill:#20231c}}.empty{{fill:#393c31}}.segment{{fill:#ffe4aa}}}}
-@media(prefers-reduced-motion:no-preference){{.segment{{animation:snake 4s linear both}}}}
-@keyframes snake{{0%{{offset-distance:0%;opacity:0}}3%,96%{{opacity:1}}100%{{offset-distance:100%;opacity:0}}}}
-</style>
-<rect class="bg" width="960" height="260" rx="20"/>
-<text x="38" y="44" font-size="25" font-weight="600">{summary}</text>
-<text x="922" y="43" text-anchor="end" font-size="19">{len(history)} public repositories</text>
-<text x="38" y="234" font-size="18">{label}</text>
-<text x="922" y="234" text-anchor="end" font-size="18">Default branches · forks excluded</text>''']
-    route = []
-    for i, count in enumerate(counts):
-        x, y = 38 + 17 * (i // 7), 80 + 18 * (i % 7)
-        color = "#906425" if count >= 5 else "#c2a878" if count >= 2 else "#95966a"
-        style = f'fill="{color}"' if count else 'class="empty"'
-        svg.append(f'<rect x="{x}" y="{y}" width="14" height="14" rx="3" {style}/>')
-        if count:
-            route.append((x + 7, y + 7))
-    if len(route) > 1:
-        path = "M%d %d" % route[0]
-        for x, y in route[1:]:
-            path += f" H{x} V{y}"
-        svg.append(f"""<style>.segment{{offset-path:path('{path}')}}</style>""")
-        for i in reversed(range(8)):
-            radius = 7.5 - i * 0.65
-            svg.append(f'<g class="segment" style="animation-delay:{i * 65}ms">')
-            svg.append(f'<circle r="{radius}"/>')
-            if i == 0:
-                svg.append('<circle cx="3" cy="-3" r="1.6" fill="#ae742c"/>'
-                           '<circle cx="3" cy="3" r="1.6" fill="#ae742c"/>')
-            svg.append('</g>')
-    svg.append("</svg>")
-    return "\n".join(svg) + "\n"
+    longest = run = 0
+    for n in counts:
+        run = run + 1 if n else 0
+        longest = max(run, longest)
+    stats = [(sum(counts), "Commits"), (sum(n > 0 for n in counts), "Active days"),
+             (longest, "Best streak (days)"), (len(history), "Repos")]
+    body = label(30, 38, f"{start:%d %b %Y} – {end:%d %b %Y} UTC", 20, "mono")
+    for i, ((value, name), x) in enumerate(zip(stats, [78, 221, 403, 563])):
+        body += cue(.2*i, label(x, 91, value, 37, "", "middle", 650))
+        body += label(x, 121, name, 19, "mid", "middle")
+
+    # Group the seven squares in each column by intensity.
+    colors = ["var(--empty)", "var(--low)", "var(--medium)", "var(--peak)"]
+    for week in range(52):
+        cells = [""] * 4
+        for day in range(7):
+            n = counts[7*week + day]
+            level = (n > 0) + (n >= 2) + (n >= 5)
+            cells[level] += f"M{35+11*week} {150+12*day}h9v10h-9z"
+        column = "".join(f'<path d="{d}" fill="{c}"/>' for d,c in zip(cells,colors) if d)
+        body += cue(.6+week*.035, column)
+    body += label(34, 269, "Commits per day", 19, "mid")
+    for i, name in enumerate(["0", "1", "2–4", "5+"]):
+        x = 310 + i*78
+        body += f'<rect x="{x}" y="255" width="14" height="14" fill="{colors[i]}"/>'
+        body += label(x+21, 269, name, 18)
+
+    body += label(32, 323, "Repositories by primary language", 23, "", "start", 600)
+    ranked = sorted(languages.items(), key=lambda pair: (-pair[1], pair[0]))
+    for i, (name, count) in enumerate(ranked):
+        y = 363 + i*33
+        body += label(33, y, name, 20)
+        width = round(322 * count / ranked[0][1], 1)
+        bar = f'<rect x="236" y="{y-12}" width="{width}" height="10" fill="var(--gold)"/>'
+        body += cue(2.4+i/len(ranked), bar, "bar") + label(605, y, count, 20, "mono", "end")
+    title = ", ".join(f"{n} {name}" for n,name in stats)
+    return svg(title, 365 + 33*len(ranked), body)
 
 
 if __name__ == "__main__":
-    image = render(collect(), datetime.now(timezone.utc).date())
-    ElementTree.fromstring(image)
+    image = render(*collect(), datetime.now(timezone.utc).date())
     Path("activity.svg").write_text(image, encoding="utf-8")
