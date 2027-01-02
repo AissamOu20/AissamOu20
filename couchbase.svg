@@ -1,12 +1,17 @@
 <svg id="still" xmlns="http://www.w3.org/2000/svg" width="960" height="192" viewBox="0 0 640 128" role="img">
 <title>Couchbase dashboard — I co-developed a Streamlit dashboard for exploring four N1QL queries with Pandas.</title><style>
-svg{--paper:#f6f3e9;--ink:#20241f;--gold:#745829;--line:#cdcbbb;--peak:#55391a;--mid:#505641}
+svg{--empty:#e6e7e1;--low:#96a478;--medium:#9a6d2d;--ink:#20241f;--gold:#745829;--line:#b3b29f;--peak:#55391a;--mid:#505641}
 @media(prefers-color-scheme:dark){
- svg{--paper:#20241f;--ink:#f6f3e9;--gold:#c2a878;--line:#41483a;--peak:#fff0c8;--mid:#c4c7af}
+ svg{--empty:#30362f;--low:#828d62;--medium:#c2a878;--ink:#f6f3e9;--gold:#c2a878;--line:#464c41;--peak:#fff0c8;--mid:#c4c7af}
 }
 text{font-family:system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
 .mono{font-family:Consolas,monospace;fill:var(--gold)}
 .mid{fill:var(--mid)}
+.kafka path{fill:#231f20}
+@media(prefers-color-scheme:dark){
+ .kafka path{fill:#fff}
+ .pandas path[fill="#130754"]{fill:#fff}
+}
 svg:target *{animation:none!important}
 @keyframes arrive{from{opacity:0;transform:translate(-10px,5px)}}
 @keyframes pulse{0%,100%{opacity:0}40%,60%{opacity:1}}
@@ -18,6 +23,5 @@ svg:target *{animation:none!important}
  .flash{animation-name:pulse}
 }
 </style>
-<rect width="640" height="128" rx="12" fill="var(--paper)"/>
 <g transform="translate(23 38)"><path d="M0 10a26 9 0 1 0 52 0a26 9 0 1 0-52 0v32a26 9 0 0 0 52 0V10M0 26a26 9 0 0 0 52 0" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linejoin="round"/></g><text x="100" y="39" class="" text-anchor="start" font-size="25" font-weight="650">Couchbase dashboard</text><text x="100" y="74" class="mid" text-anchor="start" font-size="21" font-weight="450">I co-developed a Streamlit dashboard for</text><text x="100" y="102" class="mid" text-anchor="start" font-size="21" font-weight="450">exploring four N1QL queries with Pandas.</text><path d="M586 43l20-20m-19 0h19v19" stroke="var(--gold)" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
 </svg>

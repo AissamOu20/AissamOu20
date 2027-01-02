@@ -2,16 +2,21 @@
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from html import escape
-import re
+import json
 
 STYLE = """
-svg{--paper:#f6f3e9;--ink:#20241f;--gold:#745829;--line:#cdcbbb;--peak:#55391a;--mid:#505641}
+svg{--empty:#e6e7e1;--low:#96a478;--medium:#9a6d2d;--ink:#20241f;--gold:#745829;--line:#b3b29f;--peak:#55391a;--mid:#505641}
 @media(prefers-color-scheme:dark){
- svg{--paper:#20241f;--ink:#f6f3e9;--gold:#c2a878;--line:#41483a;--peak:#fff0c8;--mid:#c4c7af}
+ svg{--empty:#30362f;--low:#828d62;--medium:#c2a878;--ink:#f6f3e9;--gold:#c2a878;--line:#464c41;--peak:#fff0c8;--mid:#c4c7af}
 }
 text{font-family:system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
 .mono{font-family:Consolas,monospace;fill:var(--gold)}
 .mid{fill:var(--mid)}
+.kafka path{fill:#231f20}
+@media(prefers-color-scheme:dark){
+ .kafka path{fill:#fff}
+ .pandas path[fill="#130754"]{fill:#fff}
+}
 svg:target *{animation:none!important}
 @keyframes arrive{from{opacity:0;transform:translate(-10px,5px)}}
 @keyframes pulse{0%,100%{opacity:0}40%,60%{opacity:1}}
@@ -28,7 +33,6 @@ svg:target *{animation:none!important}
 def svg(title, height, content, width=640):
     result = f"""<svg id="still" xmlns="http://www.w3.org/2000/svg" width="960" height="{round(height*960/width)}" viewBox="0 0 {width} {height}" role="img">
 <title>{escape(title)}</title><style>{STYLE}</style>
-<rect width="{width}" height="{height}" rx="12" fill="var(--paper)"/>
 {content}
 </svg>
 """
@@ -54,54 +58,65 @@ def save(name, title, height, content):
 
 
 def opening():
-    # Keep V3 as the source of both the hood and the exact pixel lettering.
+    # Keep the original V3 hood paths intact.
     root = ET.parse('aislord-v3.svg').getroot()
     hood = ''.join('<path ' + ' '.join(f'{k}="{v}"' for k,v in p.attrib.items()) + '/>'
                    for p in root.find('{*}g'))
-    pixels = re.findall('M[^M]+', root.find('{*}path').get('d'))
     scene = """<defs>
-<radialGradient id="sky" cx="20%" cy="47%" r="75%">
-<stop stop-color="#626448"/><stop offset=".35" stop-color="#31382b"/><stop offset="1" stop-color="#141914"/>
-</radialGradient>
 <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#e9d1a1"/><stop offset="1" stop-color="#856a42"/></linearGradient>
-<pattern id="dust" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#c2a878" opacity=".23"/></pattern>
 <mask id="tiles" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">"""
     for i in range(12):
-        d = ''.join(f'M{x*10} {y*10}h10.5v10.5h-10.5z' for y in range(20)
+        d = ''.join(f'M{x*10} {y*10}h11.5v11.5h-11.5z' for y in range(20)
                     for x in range(20) if (x//3+(x*17+y*13)%6)==i)
         scene += cue(.075*i, f'<path fill="white" d="{d}"/>')
     scene += """</mask></defs>
-<rect width="640" height="222" fill="url(#sky)" rx="12"/>
-<rect width="640" height="222" fill="url(#dust)"/>
-<circle cx="120" cy="108" r="75" fill="url(#sun)"/>"""
-    for i in range(15):
-        scene += f'<ellipse cx="{120-i*2}" cy="108" rx="{81+i*6}" ry="{81+i*4}" fill="none" stroke="#c2a878" stroke-width=".7" opacity="{.55-i*.035:.2f}"/>'
-    scene += f'<g transform="translate(19 13) scale(1.1)" mask="url(#tiles)" stroke-linejoin="bevel">{hood}</g>'
-    scene += '<g transform="translate(36 20) scale(.75)" fill="#c2a878">'
-    for i in range(14):
-        d = ''.join(p for j,p in enumerate(pixels)
-                    if (int(p[1:].split()[0])-250)//78 + j%8 == i)
-        scene += cue(.55+.085*i, f'<path d="{d}"/>')
-    scene += '</g><g style="--ink:#f6f3e9;--gold:#d9c092">'
-    scene += cue(1.65,label(222,158,'The Systems Architect',26,'','start',550))
-    scene += cue(1.95,label(223,191,'Aissam Ougunir',18,'mono'))+'</g>'
-    save('aislord-v4','AISLORD — The Systems Architect · Aissam Ougunir',222,scene)
+<circle cx="114" cy="110" r="78" fill="url(#sun)"/>"""
+    for i in range(6):
+        scene += f'<circle cx="114" cy="110" r="{84+5*i}" fill="none" stroke="#c2a878" opacity="{.75-i*.1:.2f}"/>'
+    scene += f'<g transform="translate(8 9) scale(1.12)" mask="url(#tiles)" stroke-linejoin="bevel">{hood}</g>'
+    # Seven rows per glyph, with five pixels encoded in each row.
+    glyphs = {
+        'A': [14,17,17,31,17,17,17], 'I': [31,4,4,4,4,4,31],
+        'S': [15,16,16,14,1,1,30], 'M': [17,27,21,21,17,17,17],
+        'O': [14,17,17,17,17,17,14], 'U': [17,17,17,17,17,17,14],
+        'G': [15,16,16,23,17,17,15], 'N': [17,25,25,21,19,19,17],
+        'R': [30,17,17,30,20,18,17],
+    }
+    for row,word in enumerate(['AISSAM','OUGUNIR']):
+        groups = [''] * 13
+        for n,char in enumerate(word):
+            for y,bits in enumerate(glyphs[char]):
+                for x in range(5):
+                    if bits & (16 >> x):
+                        phase = n + (x*3+y*5+n)%7
+                        groups[phase] += f'M{60*n+10*x} {10*y}h8.6v8.6h-8.6z'
+        color = 'var(--ink)' if row==0 else 'var(--gold)'
+        scene += f'<g transform="translate(243 {26+76*row}) scale(.91)" fill="{color}">'
+        for i,d in enumerate(groups):
+            if d:
+                scene += cue(.48+.43*row+.08*i, f'<path d="{d}"/>')
+        scene += '</g>'
+    scene += cue(1.95,label(242,207,'The Systems Architect',26,'mono'))
+    save('aislord-v4','AISSAM OUGUNIR — The Systems Architect',228,scene)
 
 
 def flow():
     # One review fans out to three workers and rejoins at the model.
-    s = ''
+    s = path("M110 90H126M336 90H360M428 90H522")
     for dy in [-46,0,46]:
-        s += path(f'M84 90H126l46 {dy}H290l46 {-dy}H556')
+        s += path(f'M126 90l46 {dy}H194M262 {90+dy}H290l46 {-dy}')
     for i in range(24):
         x = 92+i*19
         spread = max(0,min(46,x-126,336-x))
         for y in {87-spread,87,87+spread}:
             s += cue(.45+i*.135,f'<rect x="{x}" y="{y}" width="7" height="7" fill="var(--gold)"/>','flash')
     for x,y,t in [(76,90,0),(228,44,.85),(228,90,1),(228,136,1.15),(394,90,2),(556,90,3)]:
-        block = '<g fill="var(--paper)" stroke="var(--gold)" stroke-width="1.6" stroke-linejoin="round">'
+        block = '<g fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linejoin="round">'
         for z in [0,-7,-14] if x==394 else [0]:
-            block += f'<path transform="translate(0 {z})" d="M-34 -4L0 -21 34 -4V6L0 23 -34 6ZM-34 -4L0 13 34 -4M0 13V23"/>'
+            edge = 'M-34 -4L0 -21 34 -4V6L0 23 -34 6ZM-34 -4L0 13 34 -4M0 13V23'
+            if x==394 and z != -14:
+                edge = 'M-34 -1V6L0 23 34 6V-1M0 16V23'
+            block += f'<path transform="translate(0 {z})" d="{edge}"/>' 
         block += '</g>'
         if x==76:
             block += path('M-16 -5l12 -6m-6 9 12 -6m-6 9 12 -6','gold')
@@ -116,16 +131,16 @@ def flow():
 
 
 def stack():
+    # Source links and licenses are kept alongside the offline artwork.
+    logos = json.loads(Path(__file__).with_name('logos.json').read_text(encoding='utf8'))
     s = ''
-    for i,(title,items) in enumerate([
-            ('Mobile','Flutter · Dart · Flame'),('Web','React · JavaScript'),
-            ('Analysis','Python · SQL · Pandas'),('Pipelines','Kafka · Spark · MinIO · Docker')]):
-        y=36+49*i
-        s += label(53,y,title,21,'mono')+cue(.35+i*.55,label(190,y,items,22))
-        s += cue(i*.55,f'<path fill="var(--gold)" d="M24 {y-15}h13v13H24z"/>')
-        if i<3:
-            s += path(f'M30 {y+3}v25')
-    save('technologies','Mobile, web, analysis and pipeline tools',208,s)
+    for i,(name,mark) in enumerate(logos.items()):
+        row,col = divmod(i,4)
+        x,y = 80+160*col, 10+110*row
+        icon = mark.replace('<svg ', f'<svg x="{x-27}" y="{y}" width="54" height="54" ', 1)
+        item = f'<g class="{name.lower()}">{icon}</g>'+label(x,y+83,name,23,'','middle',550)
+        s += cue(.16*i,item)
+    save('technologies',', '.join(logos),330,s)
 
 
 def projects():

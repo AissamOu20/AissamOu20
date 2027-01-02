@@ -62,7 +62,7 @@ def render(history, languages, end):
         body += label(x, 121, name, 19, "mid", "middle")
 
     # Group the seven squares in each column by intensity.
-    colors = ["var(--line)", "#93965f", "#c2a878", "var(--peak)"]
+    colors = ["var(--empty)", "var(--low)", "var(--medium)", "var(--peak)"]
     for week in range(52):
         cells = [""] * 4
         for day in range(7):

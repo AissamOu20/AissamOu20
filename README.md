@@ -1,4 +1,4 @@
-# <picture><source media="(prefers-reduced-motion: reduce)" srcset="./aislord-v4.svg#still"><img width="960" alt="AISLORD — The Systems Architect · Aissam Ougunir" src="./aislord-v4.svg"></picture>
+# <picture><source media="(prefers-reduced-motion: reduce)" srcset="./aislord-v4.svg#still"><img width="960" alt="AISSAM OUGUNIR — The Systems Architect" src="./aislord-v4.svg"></picture>
 
 I started with a Flutter shopping interface. While building a React storefront for sentiment analysis, I kept coming back to one question. **What happens after someone clicks Analyze?**
 
