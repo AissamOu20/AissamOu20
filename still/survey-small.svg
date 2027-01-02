@@ -1,0 +1,21 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="344" height="110" viewBox="0 0 344 110" role="img">
+<title>TopoCAD · Private · Plugin implemented</title><style>
+svg{--ink:#20241f;--gold:#745829;--line:#b3b29f;--peak:#55391a;--mid:#505641}
+@media(prefers-color-scheme:dark){
+ svg{--ink:#f6f3e9;--gold:#c2a878;--line:#464c41;--peak:#fff0c8;--mid:#c4c7af}
+}
+text{font-family:system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+.mono{font-family:Consolas,"Liberation Mono",monospace;fill:var(--gold)}
+.mid{fill:var(--mid)}
+.kafka path{fill:#231f20}
+@media(prefers-color-scheme:dark){
+ .kafka path{fill:#fff}
+ .pandas path[fill="#130754"]{fill:#fff}
+}
+.pieces,.flash{display:none}
+.cell{fill:var(--gold)}
+svg:target *{animation:none!important}
+svg:target .pieces,svg:target .flash{display:none}
+</style>
+<g class="logo"><path d="M1 9h8v8H1z" fill="#c2a878"/></g><g class="in"><text x="18" y="20" class="" text-anchor="start" font-size="18" font-weight="650">TopoCAD</text></g><g class="in"><text x="18" y="41" class="mono" text-anchor="start" font-size="14" font-weight="450">Private · Plugin implemented</text></g><g class="in"><text x="18" y="64" class="mid" text-anchor="start" font-size="16" font-weight="450">Validate survey points from CSV or Excel</text></g><g class="in"><text x="18" y="84" class="mid" text-anchor="start" font-size="16" font-weight="450">and place them in a drawing.</text></g><g class="in"><text x="18" y="104" class="mono" text-anchor="start" font-size="14" font-weight="450">C# · .NET · AutoCAD</text></g>
+</svg>

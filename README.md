@@ -1,37 +1,23 @@
-# <picture><source media="(prefers-reduced-motion: reduce)" srcset="./aislord-v4.svg#still"><img width="960" alt="AISSAM OUGUNIR — The Systems Architect" src="./aislord-v4.svg"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="./still/portrait.svg"><img width="446" alt="AissamOu20 · Aissam Ougunir" src="./portrait.svg"></picture>
 
-I started with a Flutter shopping interface. While building a React storefront for sentiment analysis, I kept coming back to one question. **What happens after someone clicks Analyze?**
+I build software across mobile development, web applications, Big Data and artificial intelligence. My interests include distributed systems, data engineering, machine learning and automation.
 
 [Portfolio](https://aissamou20.github.io/main/) · [Email me](mailto:aissamougunir2@gmail.com)
 
-## From reviews to a report
+### What I Build
 
-Here’s a design I’m exploring for distributed systems and AI. Workers could process batches of reviews in parallel before a model scores sentiment. The part I’m curious about is how to retry a failed batch without counting the same review twice.
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./still/domains-small.svg"><source media="(max-width: 600px)" srcset="./domains-small.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./still/domains.svg"><img width="620" alt="Mobile Development, Web Applications, Data Engineering, AI &amp; Machine Learning" src="./domains.svg"></picture>
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="./architecture.svg#still"><img width="960" alt="Concept diagram showing reviews splitting across three workers and rejoining for AI inference and reporting" src="./architecture.svg"></picture>
+### Featured Projects
 
-## Project timeline
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./still/research-small.svg"><source media="(max-width: 600px)" srcset="./research-small.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./still/research.svg"><img width="620" alt="Paper Mind · Private · Team MVP. Search research papers by meaning and explore topic trends. Python · Spark · FastAPI · React" src="./research.svg"></picture><br>
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./still/payments-small.svg"><source media="(max-width: 600px)" srcset="./payments-small.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./still/payments.svg"><img width="620" alt="Payment plans · Private · Core implemented. Allocate payments across installments and track remaining balances. TypeScript · React · Supabase" src="./payments.svg"></picture><br>
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./still/survey-small.svg"><source media="(max-width: 600px)" srcset="./survey-small.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./still/survey.svg"><img width="620" alt="TopoCAD · Private · Plugin implemented. Validate survey points from CSV or Excel and place them in a drawing. C# · .NET · AutoCAD" src="./survey.svg"></picture><br>
+<a href="https://github.com/AissamOu20/projet-ecommerce-bigdata"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./still/sentiment-small.svg"><source media="(max-width: 600px)" srcset="./sentiment-small.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./still/sentiment.svg"><img width="620" alt="SentimentCommerce · Public ↗ · Team demo. I built the storefront and API request flow. The report uses sample data. React · JavaScript · REST" src="./sentiment.svg"></picture></a><br>
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./still/assessment-small.svg"><source media="(max-width: 600px)" srcset="./assessment-small.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./still/assessment.svg"><img width="620" alt="AutoEva · Private · Prototype. Create quizzes, score answers and compare results across groups. JavaScript · Firebase" src="./assessment.svg"></picture>
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="./timeline.svg#still"><img width="960" alt="First public commits — pix_game in December 2023, SQL window functions in June 2026, SentimentCommerce and the Couchbase dashboard in July 2026" src="./timeline.svg"></picture>
+### Tech Stack
 
-Dates mark my first commits on each project’s public default branch.
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./still/technologies-small.svg"><source media="(max-width: 600px)" srcset="./technologies-small.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./still/technologies.svg"><img width="620" alt="Python, Pandas, TensorFlow, PostgreSQL, Firebase, Kafka, Spark, Hadoop, MinIO, Docker, JavaScript, React, Flutter, Dart, Git" src="./technologies.svg"></picture>
 
-[![SentimentCommerce — I built the React storefront and API request flow for our team demo. The report uses sample data.](./sentiment.svg)](https://github.com/AissamOu20/projet-ecommerce-bigdata)
-
-[![Couchbase dashboard — I co-developed a Streamlit interface for exploring four N1QL queries with Pandas.](./couchbase.svg)](https://github.com/AissamOu20/couchbase-dashboard)
-
-[![SQL window functions — I explain rankings and moving averages with annotated queries and order data.](./sql.svg)](https://github.com/AissamOu20/bi_pr)
-
-## Tools I use
-
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="./technologies.svg#still"><img width="960" alt="Flutter, Dart, Flame, React, JavaScript, Python, SQL, Pandas, Kafka, Spark, MinIO and Docker" src="./technologies.svg"></picture>
-
-[Character movement in Flame](https://github.com/AissamOu20/pix_game/blob/main/lib/actor/player.dart) · [State management with Provider](https://github.com/AissamOu20/coffe_shop/blob/master/lib/screens/home.dart)
-
-## Public GitHub activity
-
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="./activity.svg#still"><img width="960" alt="52 weeks of commits, active days, longest streak, daily calendar and repository counts by primary language" src="./activity.svg"></picture>
-
-The [weekly update](./scripts/activity.py) counts my commits on the default branches of my public, non-fork repositories. The streak is the longest run of consecutive UTC days with commits in this window. Each nonempty repository counts once under GitHub’s primary language.
-
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="./terminal.svg#still"><img width="960" alt="Terminal closing the AISLORD session" src="./terminal.svg"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="./still/terminal.svg"><img width="370" alt="Terminal closing the session" src="./terminal.svg"></picture>

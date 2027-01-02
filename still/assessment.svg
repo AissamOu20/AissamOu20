@@ -1,0 +1,21 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="620" height="68" viewBox="0 0 620 68" role="img">
+<title>AutoEva · Private · Prototype</title><style>
+svg{--ink:#20241f;--gold:#745829;--line:#b3b29f;--peak:#55391a;--mid:#505641}
+@media(prefers-color-scheme:dark){
+ svg{--ink:#f6f3e9;--gold:#c2a878;--line:#464c41;--peak:#fff0c8;--mid:#c4c7af}
+}
+text{font-family:system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+.mono{font-family:Consolas,"Liberation Mono",monospace;fill:var(--gold)}
+.mid{fill:var(--mid)}
+.kafka path{fill:#231f20}
+@media(prefers-color-scheme:dark){
+ .kafka path{fill:#fff}
+ .pandas path[fill="#130754"]{fill:#fff}
+}
+.pieces,.flash{display:none}
+.cell{fill:var(--gold)}
+svg:target *{animation:none!important}
+svg:target .pieces,svg:target .flash{display:none}
+</style>
+<g class="logo"><path d="M1 9h8v8H1z" fill="#c2a878"/></g><g class="in"><text x="18" y="20" class="" text-anchor="start" font-size="18" font-weight="650">AutoEva</text></g><g class="in"><text x="615" y="19" class="mono" text-anchor="end" font-size="14" font-weight="450">Private · Prototype</text></g><g class="in"><text x="18" y="42" class="mid" text-anchor="start" font-size="16" font-weight="450">Create quizzes, score answers and compare results across groups.</text></g><g class="in"><text x="18" y="62" class="mono" text-anchor="start" font-size="14" font-weight="450">JavaScript · Firebase</text></g>
+</svg>
