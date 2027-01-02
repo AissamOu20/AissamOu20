@@ -1,17 +1,17 @@
-# ![Aissam Ougunir • Mobile, web and data engineering](./architecture.svg)
+# ![AISLORD · Aissam Ougunir](./aislord-v3.svg)
 
-One of my early projects was a shopping interface in Flutter. Working on a storefront for sentiment analysis got me interested in what happens after someone clicks **Analyze**. How do you move the reviews, process them and show a result people can trust?
-
-That question keeps me moving between mobile development, distributed systems and AI. I like testing a product idea with a small working version, finding the awkward parts and automating the steps I keep repeating.
+I started with a Flutter shopping interface. Building the React storefront for a sentiment analysis project made me curious about what happens after someone clicks **Analyze**. These days I work on both sides of that button, from mobile screens to data pipelines.
 
 [Explore my portfolio](https://aissamou20.github.io/main/) · [Email me](mailto:aissamougunir2@gmail.com)
 
-## Selected projects
+## `git log` · Project trail
 
-- **[SentimentCommerce](https://github.com/AissamOu20/projet-ecommerce-bigdata)**. I built the React storefront and API request flow for a team sentiment analysis project. The report uses sample data.
-- **[Couchbase dashboard](https://github.com/AissamOu20/couchbase-dashboard)**. I co-developed a Streamlit interface for exploring four N1QL queries with Pandas.
-- **[SQL window functions](https://github.com/AissamOu20/bi_pr)**. I explain ranking and moving averages with annotated queries and order-level results.
-- **[Mobile and web interfaces](https://aissamou20.github.io/main/#projects)**. My earlier work includes a Flutter shopping interface and a responsive travel guide.
+| Work | What I built |
+| --- | --- |
+| **[Mobile interfaces](https://aissamou20.github.io/main/#projects)** | A Flutter shopping interface. My early web work also includes a responsive travel guide. |
+| **[SentimentCommerce](https://github.com/AissamOu20/projet-ecommerce-bigdata)** | The React storefront and API request flow for our team project. The report uses sample data. |
+| **[Couchbase dashboard](https://github.com/AissamOu20/couchbase-dashboard)** | Co-developed a Streamlit dashboard to explore four N1QL queries with Pandas. |
+| **[Analytical SQL](https://github.com/AissamOu20/bi_pr)** | Annotated queries showing how rankings and moving averages change across orders. |
 
 ## Tools I use
 
